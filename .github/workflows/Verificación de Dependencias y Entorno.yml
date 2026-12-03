@@ -1,0 +1,83 @@
+name: Verificación de Dependencias y Entorno
+
+on:
+  push:
+    branches:
+      - v2_Mendez
+    paths:
+      - 'backend/pom.xml'
+      - 'backend/mvnw*'
+      - 'backend/.mvn/**'
+      - 'frontend/package.json'
+      - 'frontend/package-lock.json'
+      - '.github/workflows/check-deps.yml'
+  pull_request:
+    branches:
+      - v2_Mendez
+    paths:
+      - 'backend/pom.xml'
+      - 'backend/mvnw*'
+      - 'backend/.mvn/**'
+      - 'frontend/package.json'
+      - 'frontend/package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deps-backend:
+    name: Dependencias Backend (Maven)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verificar versiones y wrapper de Maven
+        run: |
+          chmod +x mvnw
+          java -version
+          ./mvnw --version
+
+      - name: Resolver y validar dependencias de Maven
+        run: ./mvnw dependency:go-offline test-compile
+
+  deps-frontend:
+    name: Dependencias Frontend (npm)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Verificar versiones de Node y npm
+        run: |
+          node -v
+          npm -v
+
+      - name: Instalar limpiamente e inspeccionar dependencias
+        run: |
+          npm ci
+          npm ls --depth=0
+          npm audit --audit-level=high
