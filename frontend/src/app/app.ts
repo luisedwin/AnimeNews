@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from './auth.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
@@ -9,12 +10,34 @@ import { filter } from 'rxjs';
   templateUrl: './app.html',
 })
 export class App {
+  readonly darkMode = signal(true);
+  readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   constructor() {
+    this.darkMode.set(localStorage.getItem('anime-news-theme') !== 'light');
+    this.applyColorTheme();
+
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => this.setTheme(event.urlAfterRedirects));
+  }
+
+  toggleTheme(): void {
+    const darkMode = !this.darkMode();
+    localStorage.setItem('anime-news-theme', darkMode ? 'dark' : 'light');
+    this.darkMode.set(darkMode);
+    this.applyColorTheme();
+  }
+
+  logout(): void {
+    this.auth.logout();
+    void this.router.navigateByUrl('/');
+  }
+
+  private applyColorTheme(): void {
+    document.body.classList.toggle('dark-mode', this.darkMode());
+    document.body.classList.toggle('light-mode', !this.darkMode());
   }
 
   private setTheme(url: string): void {

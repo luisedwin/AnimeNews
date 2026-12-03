@@ -38,3 +38,20 @@ export interface MangaCapitulo {
   fechaPublicacion?: string;
   urlLectura?: string;
 }
+
+export interface Usuario {
+  id: number;
+  correo: string;
+  nombre: string;
+  apellido: string;
+}
+
+export interface LoginCredentials {
+  correo: string;
+  contrasena: string;
+}
+
+export interface RegistroDatos extends LoginCredentials {
+  nombre: string;
+  apellido: string;
+}

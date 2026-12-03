@@ -8,5 +8,7 @@ export const routes: Routes = [
   { path: 'anime', loadComponent: () => import('./pages/anime/anime.component').then((module) => module.AnimeComponent), title: 'Anime - AnimeNews' },
   { path: 'manga', loadComponent: () => import('./pages/manga/manga.component').then((module) => module.MangaComponent), title: 'Manga - AnimeNews' },
   { path: 'manga/:id', loadComponent: () => import('./pages/manga/manga-detail.component').then((module) => module.MangaDetailComponent), title: 'Detalle del manga - AnimeNews' },
+  { path: 'login', loadComponent: () => import('./pages/auth/login.component').then((module) => module.LoginComponent), title: 'Iniciar sesión - AnimeNews' },
+  { path: 'register', loadComponent: () => import('./pages/auth/register.component').then((module) => module.RegisterComponent), title: 'Crear cuenta - AnimeNews' },
   { path: '**', redirectTo: '' },
 ];

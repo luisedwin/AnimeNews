@@ -1,0 +1,66 @@
+<main class="auth-page container">
+  <section class="auth-card" aria-labelledby="register-title">
+    <div class="auth-icon" aria-hidden="true"><i class="fas fa-user-plus"></i></div>
+    <p class="auth-eyebrow">ÚNETE A LA COMUNIDAD</p>
+    <h2 id="register-title">Crear cuenta</h2>
+    <p class="auth-description">Regístrate para formar parte de AnimeNews.</p>
+
+    <form (ngSubmit)="registrarse()">
+      <div class="auth-name-fields">
+        <div>
+          <label for="register-first-name">Nombre</label>
+          <input
+            id="register-first-name"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            autocomplete="given-name"
+            placeholder="Tu nombre"
+            required
+          >
+        </div>
+        <div>
+          <label for="register-last-name">Apellido</label>
+          <input
+            id="register-last-name"
+            type="text"
+            name="apellido"
+            [(ngModel)]="apellido"
+            autocomplete="family-name"
+            placeholder="Tu apellido"
+            required
+          >
+        </div>
+      </div>
+
+      <label for="register-email">Correo electrónico</label>
+      <input
+        id="register-email"
+        type="email"
+        name="correo"
+        [(ngModel)]="correo"
+        autocomplete="email"
+        placeholder="tu@correo.com"
+        required
+      >
+
+      <label for="register-password">Contraseña</label>
+      <input
+        id="register-password"
+        type="password"
+        name="contrasena"
+        [(ngModel)]="contrasena"
+        autocomplete="new-password"
+        placeholder="Crea una contraseña"
+        required
+      >
+
+      <p *ngIf="error()" class="auth-error" role="alert">{{ error() }}</p>
+      <button class="auth-submit" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </section>
+</main>

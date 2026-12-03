@@ -1,10 +1,22 @@
 <header class="app-header">
   <div class="container header-flex">
-    <div class="logo">
-      <a routerLink="/" aria-label="AnimeNews, inicio">
-        <h1>Anime<span>News</span></h1>
-      </a>
-      <p>Lo último del anime y la cultura japonesa</p>
+    <div class="header-brand">
+      <div class="logo">
+        <a routerLink="/" aria-label="AnimeNews, inicio">
+          <h1>Anime<span>News</span></h1>
+        </a>
+        <p>Lo último del anime y la cultura japonesa</p>
+      </div>
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="darkMode() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        [attr.aria-pressed]="darkMode()"
+      >
+        <i [class]="darkMode() ? 'fas fa-sun' : 'fas fa-moon'" aria-hidden="true"></i>
+        {{ darkMode() ? 'Modo claro' : 'Modo oscuro' }}
+      </button>
     </div>
     <div class="header-menu d-flex">
       <nav class="main-nav" aria-label="Navegación principal">
@@ -16,6 +28,15 @@
           <li><a routerLink="/manga" routerLinkActive="active">Manga</a></li>
         </ul>
       </nav>
+      @if (auth.user(); as user) {
+        <div class="account-menu">
+          <span class="account-avatar" aria-hidden="true"><i class="fas fa-user"></i></span>
+          <span class="account-name">{{ user.nombre }}</span>
+          <button class="logout-button" type="button" (click)="logout()">Cerrar sesión</button>
+        </div>
+      } @else {
+        <a class="auth-nav-link" routerLink="/login"><i class="fas fa-user me-2" aria-hidden="true"></i>Iniciar sesión</a>
+      }
     </div>
   </div>
 </header>
